@@ -1,4 +1,5 @@
-# Phantom OS
+# Phantom-Firmware
+The Phantom Firmware for the lilygo t-embed CC1101
 
 Firmware für den LILYGO T-Embed CC1101 Plus mit dunkler Glas-Oberfläche. Diese Seite liefert die fertigen Versionen für den **Phantom Flasher**.
 
