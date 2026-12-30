@@ -1,26 +1,35 @@
-# Phantom-Firmware
-The Phantom Firmware for the lilygo t-embed CC1101
+# Phantom Firmware
 
-Firmware für den LILYGO T-Embed CC1101 Plus mit dunkler Glas-Oberfläche. Diese Seite liefert die fertigen Versionen für den **Phantom Flasher**.
+Custom firmware for the LILYGO T-Embed CC1101 Plus with a dark, glass-style interface. This page provides the ready-made versions for **Phantom Flasher**, the Windows app that installs them.
 
 ![Phantom Flasher](bilder/flasher.png)
 
-## Installieren
-1. Unter [Releases](https://github.com/deinehoseistnass/Phantom-Firmware/releases/latest) `Phantom-Flasher-Setup.exe` herunterladen und starten (Windows 10 oder 11, 64 Bit). Windows warnt vor dem Start, weil der Installer nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**.
-2. Gerät einschalten, per USB-C anschließen, **Installieren** klicken.
+> The device interface and the app are currently in German only.
 
-Neue Versionen zeigt der Flasher danach von selbst an.
+## Installation
+1. Download `Phantom-Flasher-Setup.exe` from [Releases](https://github.com/deinehoseistnass/Phantom-Firmware/releases/latest) and run it (Windows 10 or 11, 64-bit). Windows shows a warning because the installer is not signed: click **More info → Run anyway**.
+2. If **App-Update** appears at the top of the app, click it to get the latest version.
+3. Turn on your device, connect it via USB-C and click **Installieren** (Install).
 
-## Funktionen
-WLAN-Suche und Kanalbelegung, Bluetooth-Suche, Sub-GHz-Spektrum und Empfang, Infrarot anlernen und senden, NFC-Tags lesen, 2,4-GHz-Spektrum, Dateimanager für die SD-Karte.
+After that, the app shows new versions automatically.
+
+## Features
+- **Wi-Fi:** network scan and channel usage
+- **Bluetooth:** scan for nearby devices
+- **Sub-GHz:** live spectrum, frequency finder, signal recording (receive only)
+- **Infrared:** learn and send remote control buttons
+- **NFC:** read tags
+- **2.4 GHz:** live spectrum
+- **Files:** file manager for the microSD card
 
 ## Multiboot
-Im Flasher unter **Multiboot** lassen sich weitere Systeme als `.bin` hineinziehen. Der Speicher wird passend aufgeteilt, und beim Einschalten erscheint ein Bootmenü. Die Dateien müssen für den T-Embed CC1101 Plus gebaut sein und werden hier nicht angeboten.
+Drag other firmware into **Multiboot** in the app as `.bin` files. The flash memory is partitioned automatically, and a boot menu appears when you turn the device on. The files must be built for the T-Embed CC1101 Plus and are not provided here.
 
-## Gut zu wissen
-- Nur für den T-Embed CC1101 **Plus**. Die vorhandene Firmware wird ersetzt. Benutzung auf eigene Gefahr.
-- Benutze die Funk-, Infrarot- und NFC-Funktionen nur mit eigenen Geräten oder mit Erlaubnis.
-- Der Flasher fragt beim Start und danach alle 30 Minuten bei GitHub nach neuen Versionen. Weitere Daten sendet er nicht.
-- `index.json` ist mit `index.sig` digital unterschrieben. Der Flasher nimmt nur Versionen mit gültiger Unterschrift an.
+## Good to know
+- For the T-Embed CC1101 **Plus** only. Installing replaces your current firmware. Use at your own risk.
+- Use the radio, infrared and NFC features only with your own devices or with permission.
+- The app checks GitHub for new versions on startup and every 30 minutes. It sends no other data.
+- `index.json` is digitally signed with `index.sig`. The app only accepts versions with a valid signature.
+- This is an independent project and is not affiliated with LILYGO.
 
-Lizenzen der benutzten Software: [lizenzen/LIESMICH.md](lizenzen/LIESMICH.md)
+Licenses of the software used: [lizenzen/README.md](lizenzen/README.md)
