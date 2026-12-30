@@ -1,7 +1,48 @@
 {
  "name": "Phantom OS",
- "serial": 1798637645,
+ "serial": 1798641632,
  "firmware": [
+  {
+   "version": "0.6.1",
+   "date": "2026-12-30",
+   "notes": [
+    "Multiboot: Bootmenü beim Einschalten, wenn weitere Systeme installiert sind",
+    "Nach Deep Sleep und Reset erscheint immer das Bootmenü",
+    "Nach dem Deep Sleep wartet es auf deine Auswahl",
+    "Einstellungen → System wechseln"
+   ],
+   "files": [
+    {
+     "address": 0,
+     "file": "firmware/0.6.1/bootloader.bin",
+     "size": 20096,
+     "sha256": "57be7946f0ada18ae40cb1fa1e6794ac903bd97ccc0de06e0291fd2a93431e84"
+    },
+    {
+     "address": 32768,
+     "file": "firmware/0.6.1/partitions.bin",
+     "size": 3072,
+     "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce"
+    },
+    {
+     "address": 57344,
+     "file": "firmware/0.6.1/boot_app0.bin",
+     "size": 8192,
+     "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+     "address": 65536,
+     "file": "firmware/0.6.1/firmware.bin",
+     "size": 1431104,
+     "sha256": "ceedcb6efb4f0613d8e218c2b66bb939bf4b41f8fae53710feeda37c67737f9e"
+    }
+   ],
+   "multiboot": {
+    "file": "firmware/0.6.1/multiboot.bin",
+    "size": 20944,
+    "sha256": "435779e9981bb522a3fd6358a6525d2db5b80b46b31ed6bdd9aa065c736f453c"
+   }
+  },
   {
    "version": "0.5.1",
    "date": "2026-12-30",
@@ -37,5 +78,14 @@
     }
    ]
   }
- ]
+ ],
+ "app": {
+  "version": "1.4.0",
+  "notes": [
+   "Multiboot: weitere Systeme hineinziehen, der Speicher wird passend aufgeteilt"
+  ],
+  "file": "app/1.4.0/app.asar",
+  "size": 7943743,
+  "sha256": "9373cb10d87df9071cc4fd279fc43cb3990284c187d22f9e30e5769fb7d98b5d"
+ }
 }

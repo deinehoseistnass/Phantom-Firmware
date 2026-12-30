@@ -14,6 +14,9 @@ Neue Versionen zeigt der Flasher danach von selbst an.
 ## Funktionen
 WLAN-Suche und Kanalbelegung, Bluetooth-Suche, Sub-GHz-Spektrum und Empfang, Infrarot anlernen und senden, NFC-Tags lesen, 2,4-GHz-Spektrum, Dateimanager für die SD-Karte.
 
+## Multiboot
+Im Flasher unter **Multiboot** lassen sich weitere Systeme als `.bin` hineinziehen. Der Speicher wird passend aufgeteilt, und beim Einschalten erscheint ein Bootmenü. Die Dateien müssen für den T-Embed CC1101 Plus gebaut sein und werden hier nicht angeboten.
+
 ## Gut zu wissen
 - Nur für den T-Embed CC1101 **Plus**. Die vorhandene Firmware wird ersetzt. Benutzung auf eigene Gefahr.
 - Benutze die Funk-, Infrarot- und NFC-Funktionen nur mit eigenen Geräten oder mit Erlaubnis.
