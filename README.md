@@ -1,2 +1,2 @@
 # Phantom-Firmware
-The Phantom Firmware for the lilygo t-embe CC1101
+The Phantom Firmware for the lilygo t-embed CC1101
