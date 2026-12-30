@@ -1,0 +1,41 @@
+{
+ "name": "Phantom OS",
+ "serial": 1798637645,
+ "firmware": [
+  {
+   "version": "0.5.1",
+   "date": "2026-12-30",
+   "notes": [
+    "Ausschalten: obere Taste 3 Sekunden halten, der Ring zeigt den Fortschritt",
+    "Aufwecken: obere Taste noch einmal drücken",
+    "Kurz drücken bleibt „Zurück“"
+   ],
+   "files": [
+    {
+     "address": 0,
+     "file": "firmware/0.5.1/bootloader.bin",
+     "size": 20096,
+     "sha256": "57be7946f0ada18ae40cb1fa1e6794ac903bd97ccc0de06e0291fd2a93431e84"
+    },
+    {
+     "address": 32768,
+     "file": "firmware/0.5.1/partitions.bin",
+     "size": 3072,
+     "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce"
+    },
+    {
+     "address": 57344,
+     "file": "firmware/0.5.1/boot_app0.bin",
+     "size": 8192,
+     "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+     "address": 65536,
+     "file": "firmware/0.5.1/firmware.bin",
+     "size": 1426848,
+     "sha256": "2101c603a28f9eb2eec1ee308d07b2523ae2eca4744fc2018d39802663fabf4d"
+    }
+   ]
+  }
+ ]
+}
