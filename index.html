@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Phantom Web Flasher</title>
+<meta name="description" content="Install Phantom OS on the LILYGO T-Embed CC1101 Plus right from your browser.">
+<meta name="theme-color" content="#08090D">
+<meta property="og:title" content="Phantom OS">
+<meta property="og:description" content="Custom firmware for the T-Embed CC1101 Plus. Install it right from your browser.">
+<meta property="og:image" content="https://deinehoseistnass.github.io/Phantom-Firmware/bilder/flasher.png">
+<link rel="icon" href="web/icon.png">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body data-state="wait">
+<canvas id="aurora" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <span class="brand">PHANTOM<em>Web Flasher</em></span>
+  <span class="count" id="count" hidden></span>
+  <button class="spark" id="party" aria-label="Silvester-Theme" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M15.6 12H22M14.5 14.5l2.5 2.5M12 15.6V22M9.5 14.5L7 17M8.4 12H2M9.5 9.5L7 7M12 8.4V2M14.5 9.5L17 7"/></svg></button>
+  <div class="lang" id="lang" role="group" aria-label="Sprache"><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button></div>
+  <a class="repo" href="https://github.com/deinehoseistnass/Phantom-Firmware" target="_blank" rel="noopener">GitHub</a>
+</header>
+<main>
+  <section class="stage">
+    <div class="device" id="device">
+      <div class="screen">
+        <video id="film" muted loop autoplay playsinline></video>
+        <div class="boot">
+          <div class="mark"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="30"/><circle class="arc" id="arc" cx="50" cy="50" r="30" pathLength="100"/><g id="spark"><circle cx="50" cy="20" r="5.4"/></g><path class="tick" d="M36 51.5l10 10 19-21" pathLength="100"/></svg></div>
+          <b class="word">PHANTOM</b>
+          <i class="bar"><u id="bar"></u></i>
+        </div>
+        <span class="glare"></span>
+      </div>
+      <div class="knob"><svg viewBox="0 0 120 120" id="ring"></svg><span></span></div>
+    </div>
+    <div class="cable"><span></span></div>
+    <div class="newyear" id="newyear" aria-live="polite"><b id="nybig"></b><span id="nytext"></span></div>
+  </section>
+
+  <section class="panel glass" id="panel">
+    <ol class="steps"><li>Verbinden</li><li>Installieren</li><li>Fertig</li><span class="lens" id="lens"></span></ol>
+    <div class="views" aria-live="polite">
+
+      <article class="view" data-view="wait">
+        <h1>Phantom OS installieren</h1>
+        <p>Eigene Firmware für den T-Embed CC1101 Plus. Direkt im Browser, ohne Download.</p>
+        <ol class="fix"><li>Verbinde das Gerät per USB‑C mit dem PC und schalte es ein.</li><li>Klicke auf „Gerät verbinden“.</li><li>Wähle im Fenster des Browsers „USB JTAG/serial debug unit“ und bestätige.</li></ol>
+        <details class="help"><summary>Kein Gerät in der Liste?</summary>
+          <ul><li>Ist das Gerät ausgeschaltet? Drücke einmal die obere Taste.</li><li>Nimm ein USB-Kabel, das auch Daten überträgt. Viele Ladekabel können das nicht.</li>
+          <li>Starte das Gerät von Hand im Installationsmodus: Drehknopf gedrückt halten, kurz die Reset‑Taste auf der Rückseite drücken, Drehknopf loslassen. Das Display bleibt dabei dunkel.</li></ul></details>
+        <button class="primary" id="connect"><span>Gerät verbinden</span></button>
+      </article>
+
+      <article class="view" data-view="nope">
+        <h1 id="nopetitle">Öffne diese Seite am PC</h1>
+        <p id="nopetext"></p>
+        <ul class="facts"><li>Sub‑GHz, Infrarot, NFC, Bluetooth und WLAN</li><li>Neun Spiele</li><li>Kostenlos</li></ul>
+        <button class="primary" id="share"><span>Link kopieren</span></button>
+        <a class="quiet center" href="https://github.com/deinehoseistnass/Phantom-Firmware/releases/latest" target="_blank" rel="noopener">Windows-App herunterladen</a>
+      </article>
+
+      <article class="view" data-view="ready">
+        <h1>Bereit</h1>
+        <button class="row found" id="change"><span class="dot"></span><div><b>Gerät verbunden</b><small>ESP32 über USB</small></div><span class="more">Ändern</span></button>
+        <button class="row pick" id="pick"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/></svg><div><b><span id="fwname">Phantom OS</span><em class="badge" id="badge" hidden>Neu</em></b><small id="fwinfo"></small></div><span class="more">Versionen</span></button>
+        <button class="row" id="tomulti"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2.5"/><rect x="14" y="4" width="7" height="7" rx="2.2"/><rect x="14" y="14" width="7" height="6" rx="2.2"/></svg><div><b>Multiboot</b><small id="multiinfo">Weitere Systeme hinzufügen</small></div><span class="more">Öffnen</span></button>
+        <label class="row switch"><div><b>Alles zurücksetzen</b><small>Löscht Einstellungen, WLAN und weitere Systeme. Beim Wechsel von einer anderen Firmware empfohlen.</small></div><input type="checkbox" id="erase"><i></i></label>
+        <p class="note">Ersetzt die jetzige Firmware, nicht die SD-Karte.</p>
+        <button class="primary" id="go"><span>Installieren</span></button>
+      </article>
+
+      <article class="view" data-view="pick">
+        <h1>Versionen</h1>
+        <div class="versions" id="versions" role="listbox" aria-label="Versionen"></div>
+        <p class="note">Den Live-Bildschirm gibt es in der <a href="https://github.com/deinehoseistnass/Phantom-Firmware/releases/latest" target="_blank" rel="noopener">Windows-App</a>.</p>
+        <button class="primary" id="picked"><span>Übernehmen</span></button>
+      </article>
+
+      <article class="view" data-view="multi">
+        <h1>Multiboot</h1>
+        <div class="store"><div class="storebar" id="storebar"></div><div class="legend" id="legend"></div></div>
+        <div class="systems" id="systems"></div>
+        <button class="drop" id="addsys"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>System hineinziehen oder auswählen</span></button><input type="file" id="sysfile" accept=".bin" multiple hidden>
+        <p class="note" id="multinote"></p>
+        <div class="pair"><button class="quiet" id="multiback">Zurück</button><button class="primary" id="multigo"><span>Aufteilen und installieren</span></button></div>
+      </article>
+
+      <article class="view" data-view="work">
+        <h1 id="phase">Verbinde…</h1>
+        <p class="percent"><b id="percent">0</b><span>%</span></p>
+        <div class="tube"><i id="tube"></i></div>
+        <p id="phaseinfo">Einen Moment bitte.</p>
+        <p class="note strong">Kabel nicht abziehen und das Gerät eingeschaltet lassen.</p>
+        <details class="help loghelp"><summary>Protokoll</summary><pre id="live"></pre><button class="link copy">Protokoll kopieren</button></details>
+      </article>
+
+      <article class="view" data-view="done">
+        <h1>Fertig</h1>
+        <p id="donetext"></p>
+        <p class="note">Bleibt das Display dunkel, drücke einmal die Reset‑Taste auf der Rückseite.</p>
+        <button class="primary" id="again"><span>Weiteres Gerät</span></button>
+        <a class="quiet center" href="https://github.com/deinehoseistnass/Phantom-Firmware/issues" target="_blank" rel="noopener">Fehler melden</a>
+      </article>
+
+      <article class="view" data-view="error">
+        <h1 id="errtitle">Das hat nicht geklappt</h1>
+        <p id="errtext"></p>
+        <ol class="fix" id="errsteps"></ol>
+        <button class="primary" id="retry"><span>Noch einmal versuchen</span></button>
+        <button class="quiet copy">Protokoll kopieren</button>
+      </article>
+    </div>
+  </section>
+</main>
+<div class="dropzone" id="dropzone" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><b>Loslassen zum Hinzufügen</b><span>Firmware-Datei (.bin)</span></div></div>
+<dialog class="ask glass" id="ask" aria-labelledby="askname"><h1>Systeme auf dem Gerät</h1><p id="askname"></p><p>Das ist nicht in deiner Liste und wird entfernt.</p><div class="pair"><button class="quiet" id="askno">Abbrechen</button><button class="primary" id="askyes"><span>Entfernen und installieren</span></button></div></dialog>
+<script src="web/app.js"></script>
+</body>
+</html>
