@@ -1,11 +1,64 @@
 {
  "name": "Phantom OS",
- "serial": 1798641632,
+ "serial": 1798681303,
  "firmware": [
+  {
+   "version": "0.9.4",
+   "date": "2026-12-31",
+   "notes": [
+    "Bluetooth: more than twice the memory for starting, it could fail before",
+    "If Bluetooth does not start, the reason is shown",
+    "Five new games: Meteors, Runner, Pong, Tower and Memory",
+    "Send .ir files straight from the file browser, from any folder"
+   ],
+   "notesDe": [
+    "Bluetooth: mehr als doppelt so viel Speicher zum Starten, vorher konnte der Start scheitern",
+    "Startet Bluetooth nicht, steht jetzt der Grund da",
+    "Fünf neue Spiele: Meteore, Läufer, Pong, Turm und Merken",
+    ".ir-Dateien direkt aus dem Dateibrowser senden, aus jedem Ordner"
+   ],
+   "files": [
+    {
+     "address": 0,
+     "file": "firmware/0.9.4/bootloader.bin",
+     "size": 20096,
+     "sha256": "57be7946f0ada18ae40cb1fa1e6794ac903bd97ccc0de06e0291fd2a93431e84"
+    },
+    {
+     "address": 32768,
+     "file": "firmware/0.9.4/partitions.bin",
+     "size": 3072,
+     "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce"
+    },
+    {
+     "address": 57344,
+     "file": "firmware/0.9.4/boot_app0.bin",
+     "size": 8192,
+     "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+     "address": 65536,
+     "file": "firmware/0.9.4/firmware.bin",
+     "size": 1598304,
+     "sha256": "8035cf7cd3869d31550d6a49bac755dfada280cd908cc320ef3b502ffe5be706"
+    }
+   ],
+   "multiboot": {
+    "file": "firmware/0.9.4/multiboot.bin",
+    "size": 20944,
+    "sha256": "435779e9981bb522a3fd6358a6525d2db5b80b46b31ed6bdd9aa065c736f453c"
+   }
+  },
   {
    "version": "0.6.1",
    "date": "2026-12-30",
    "notes": [
+    "Multiboot: boot menu at power-on when more systems are installed",
+    "The boot menu always appears after deep sleep and reset",
+    "After deep sleep it waits for your choice",
+    "Settings → Switch system"
+   ],
+   "notesDe": [
     "Multiboot: Bootmenü beim Einschalten, wenn weitere Systeme installiert sind",
     "Nach Deep Sleep und Reset erscheint immer das Bootmenü",
     "Nach dem Deep Sleep wartet es auf deine Auswahl",
@@ -47,6 +100,11 @@
    "version": "0.5.1",
    "date": "2026-12-30",
    "notes": [
+    "Power off: hold the top button for 3 seconds, the ring shows the progress",
+    "Wake up: press the top button again",
+    "A short press is still “Back”"
+   ],
+   "notesDe": [
     "Ausschalten: obere Taste 3 Sekunden halten, der Ring zeigt den Fortschritt",
     "Aufwecken: obere Taste noch einmal drücken",
     "Kurz drücken bleibt „Zurück“"
@@ -80,12 +138,18 @@
   }
  ],
  "app": {
-  "version": "1.4.0",
+  "version": "1.8.0",
+  "label": "0.9.1",
   "notes": [
-   "Multiboot: weitere Systeme hineinziehen, der Speicher wird passend aufgeteilt"
+   "Fixed: app update could fail",
+   "New Year theme with fireworks and countdown"
   ],
-  "file": "app/1.4.0/app.asar",
-  "size": 7943743,
-  "sha256": "9373cb10d87df9071cc4fd279fc43cb3990284c187d22f9e30e5769fb7d98b5d"
+  "notesDe": [
+   "Behoben: App-Update brach manchmal ab",
+   "Silvester-Theme mit Feuerwerk und Countdown"
+  ],
+  "file": "app/1.8.0/app.asar",
+  "size": 9469126,
+  "sha256": "af502b66fcc561f0c63e5e4ea1e98b9b9c0625e5723072094eeaf60eb8315e3c"
  }
 }

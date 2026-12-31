@@ -12,4 +12,5 @@ You may also reverse engineer the firmware as far as needed to debug such change
 **Phantom Flasher (Windows app)**
 - Electron (MIT) and Chromium, license texts are included in the installed app
 - [esptool 5.7.0](https://github.com/espressif/esptool/tree/v5.7.0), GPL 2.0 or later, included unmodified as a separate program. Source code: `esptool-5.7.0-quellcode.tar.gz` in this folder
+- [serialport for Node.js](https://github.com/serialport/bindings-cpp), MIT, see `serialport-MIT.txt`
 - Inter typeface, SIL Open Font License 1.1

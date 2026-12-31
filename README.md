@@ -4,23 +4,28 @@ Custom firmware for the LILYGO T-Embed CC1101 Plus with a dark, glass-style inte
 
 ![Phantom Flasher](bilder/flasher.png)
 
-> The device interface and the app are currently in German only.
+![Phantom OS](bilder/phantom-os.png)
+
+The device interface and the app are available in English and German.
+
+> Phantom OS is still in development (0.9). Please report problems under [Issues](https://github.com/deinehoseistnass/Phantom-Firmware/issues).
 
 ## Installation
 1. Download `Phantom-Flasher-Setup.exe` from [Releases](https://github.com/deinehoseistnass/Phantom-Firmware/releases/latest) and run it (Windows 10 or 11, 64-bit). Windows shows a warning because the installer is not signed: click **More info → Run anyway**.
-2. If **App-Update** appears at the top of the app, click it to get the latest version.
-3. Turn on your device, connect it via USB-C and click **Installieren** (Install).
+2. Turn on your device, connect it via USB-C and click **Install**.
 
-After that, the app shows new versions automatically.
+After that, the app shows new versions automatically. If an app update fails, download and run the latest installer once.
 
 ## Features
 - **Wi-Fi:** network scan and channel usage
-- **Bluetooth:** scan for nearby devices
-- **Sub-GHz:** live spectrum, frequency finder, signal recording (receive only)
-- **Infrared:** learn and send remote control buttons
-- **NFC:** read tags
+- **Bluetooth:** device scan, tracker finder, locate a device by signal strength, read services, remote for music, slides, scrolling and camera
+- **Sub-GHz:** live spectrum, frequency finder, signal recording and decoding, sending of recognised fixed codes in the 433 and 868 MHz bands. Rolling codes are receive-only.
+- **Infrared:** learn and send remote control buttons, `.ir` files
+- **NFC:** read and write tags, emulate a tag with a link, text, Wi-Fi access or contact
 - **2.4 GHz:** live spectrum
+- **Games:** Snake, Bricks, Flight, Vault, Meteors, Runner, Pong, Tower and Memory
 - **Files:** file manager for the microSD card
+- **More:** lock code, themes, live screen on the PC
 
 ## Multiboot
 Drag other firmware into **Multiboot** in the app as `.bin` files. The flash memory is partitioned automatically, and a boot menu appears when you turn the device on. The files must be built for the T-Embed CC1101 Plus and are not provided here.
