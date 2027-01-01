@@ -28,6 +28,19 @@ Works on a computer with Chrome, Edge or a current Firefox. Nothing to install.
 
 After that, the app shows new versions automatically. If an app update fails, download and run the latest installer once.
 
+### As a .bin file
+One file with everything in it, for esptool or another ESP32 flash tool.
+1. Download [Phantom-OS-0.9.4.bin](https://github.com/deinehoseistnass/Phantom-Firmware/raw/main/download/Phantom-OS-0.9.4.bin).
+2. Connect your device via USB-C and write the file to address `0x0`:
+
+```
+esptool --chip esp32s3 write-flash 0x0 Phantom-OS-0.9.4.bin
+```
+
+On esptool 4 and older the command is `write_flash`. This replaces the current firmware, including a Multiboot setup, and resets the settings of Phantom OS.
+
+SHA-256: `b8a82a0d757f587cee005cc92bf303f7925b9c80bf4270d919ffaac9e074f9a1`
+
 ## Features
 - **Wi-Fi:** network scan and channel usage
 - **Bluetooth:** device scan, tracker finder, locate a device by signal strength, read services, remote for music, slides, scrolling and camera
