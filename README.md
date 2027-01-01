@@ -30,16 +30,16 @@ After that, the app shows new versions automatically. If an app update fails, do
 
 ### As a .bin file
 One file with everything in it, for esptool or another ESP32 flash tool.
-1. Download [Phantom-OS-0.9.4.bin](https://github.com/deinehoseistnass/Phantom-Firmware/raw/main/download/Phantom-OS-0.9.4.bin).
+1. Download [Phantom-OS-0.9.5.bin](https://github.com/deinehoseistnass/Phantom-Firmware/raw/main/download/Phantom-OS-0.9.5.bin).
 2. Connect your device via USB-C and write the file to address `0x0`:
 
 ```
-esptool --chip esp32s3 write-flash 0x0 Phantom-OS-0.9.4.bin
+esptool --chip esp32s3 write-flash 0x0 Phantom-OS-0.9.5.bin
 ```
 
 On esptool 4 and older the command is `write_flash`. This replaces the current firmware, including a Multiboot setup, and resets the settings of Phantom OS.
 
-SHA-256: `b8a82a0d757f587cee005cc92bf303f7925b9c80bf4270d919ffaac9e074f9a1`
+SHA-256: `40e5735cf769d0fbcb5a71848ea5651d9661d6c7b3a9d22a1641b53833f12dfc`
 
 ## Features
 - **Wi-Fi:** network scan and channel usage
@@ -47,7 +47,7 @@ SHA-256: `b8a82a0d757f587cee005cc92bf303f7925b9c80bf4270d919ffaac9e074f9a1`
 - **Sub-GHz:** live spectrum, frequency finder, signal recording and decoding, sending of recognised fixed codes in the 433 and 868 MHz bands. Rolling codes are receive-only.
 - **Infrared:** learn and send remote control buttons, `.ir` files
 - **NFC:** read and write tags, emulate a tag with a link, text, Wi-Fi access or contact
-- **2.4 GHz:** live spectrum
+- **2.4 GHz:** live spectrum with marker, waterfall, best Wi-Fi and Zigbee channel, track a signal. Beta: chat and Pong duel between two Phantom devices without Wi-Fi (not encrypted)
 - **Games:** Snake, Bricks, Flight, Vault, Meteors, Runner, Pong, Tower and Memory
 - **Files:** file manager for the microSD card
 - **More:** lock code, themes, live screen on the PC

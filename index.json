@@ -1,7 +1,56 @@
 {
  "name": "Phantom OS",
- "serial": 1798681303,
+ "serial": 1798837382,
  "firmware": [
+  {
+   "version": "0.9.5",
+   "date": "2027-01-01",
+   "notes": [
+    "2.4 GHz: waterfall, best Wi-Fi and Zigbee channel, track a signal",
+    "Spectrum with marker and peak values",
+    "Beta: chat between two Phantom devices without Wi-Fi",
+    "Beta: Pong duel for two players over radio",
+    "The New Year theme now ends on January 2"
+   ],
+   "notesDe": [
+    "2,4 GHz: Wasserfall, bester WLAN- und Zigbee-Kanal, Signal verfolgen",
+    "Spektrum mit Zeiger und Spitzenwerten",
+    "Beta: Chat zwischen zwei Phantom-Geräten ohne WLAN",
+    "Beta: Pong-Duell zu zweit über Funk",
+    "Das Silvester-Theme endet jetzt am 2. Januar"
+   ],
+   "files": [
+    {
+     "address": 0,
+     "file": "firmware/0.9.5/bootloader.bin",
+     "size": 20096,
+     "sha256": "57be7946f0ada18ae40cb1fa1e6794ac903bd97ccc0de06e0291fd2a93431e84"
+    },
+    {
+     "address": 32768,
+     "file": "firmware/0.9.5/partitions.bin",
+     "size": 3072,
+     "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce"
+    },
+    {
+     "address": 57344,
+     "file": "firmware/0.9.5/boot_app0.bin",
+     "size": 8192,
+     "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+     "address": 65536,
+     "file": "firmware/0.9.5/firmware.bin",
+     "size": 1619040,
+     "sha256": "7fcb5cf48e8da3ac2db4a90b3ccd5ce894916dd957c9e459e4501321c98be042"
+    }
+   ],
+   "multiboot": {
+    "file": "firmware/0.9.5/multiboot.bin",
+    "size": 20944,
+    "sha256": "435779e9981bb522a3fd6358a6525d2db5b80b46b31ed6bdd9aa065c736f453c"
+   }
+  },
   {
    "version": "0.9.4",
    "date": "2026-12-31",
