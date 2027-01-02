@@ -1,7 +1,54 @@
 {
  "name": "Phantom OS",
- "serial": 1798837382,
+ "serial": 1798850000,
  "firmware": [
+  {
+   "version": "0.9.7",
+   "date": "2027-01-02",
+   "notes": [
+    "Infrared: universal remote for TVs, about 100 brands",
+    "Code search: the device tries the codes, you press when the TV reacts",
+    "15 buttons: power, volume, channels, source, menu and arrows",
+    "More infrared protocols for .ir files: RC5, RC6, Panasonic and RCA"
+   ],
+   "notesDe": [
+    "Infrarot: Universalfernbedienung für Fernseher, rund 100 Marken",
+    "Codesuche: Das Gerät probiert die Codes, du drückst, wenn der Fernseher reagiert",
+    "15 Tasten: Ein/Aus, Lautstärke, Programm, Quelle, Menü und Pfeile",
+    "Mehr Infrarot-Protokolle für .ir-Dateien: RC5, RC6, Panasonic und RCA"
+   ],
+   "files": [
+    {
+     "address": 0,
+     "file": "firmware/0.9.7/bootloader.bin",
+     "size": 20096,
+     "sha256": "57be7946f0ada18ae40cb1fa1e6794ac903bd97ccc0de06e0291fd2a93431e84"
+    },
+    {
+     "address": 32768,
+     "file": "firmware/0.9.7/partitions.bin",
+     "size": 3072,
+     "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce"
+    },
+    {
+     "address": 57344,
+     "file": "firmware/0.9.7/boot_app0.bin",
+     "size": 8192,
+     "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+     "address": 65536,
+     "file": "firmware/0.9.7/firmware.bin",
+     "size": 1643200,
+     "sha256": "576be28e1d88361aa1b058786714eabfe29a93cd79a482af1f5c61acd512a1a9"
+    }
+   ],
+   "multiboot": {
+    "file": "firmware/0.9.7/multiboot.bin",
+    "size": 20944,
+    "sha256": "435779e9981bb522a3fd6358a6525d2db5b80b46b31ed6bdd9aa065c736f453c"
+   }
+  },
   {
    "version": "0.9.5",
    "date": "2027-01-01",
