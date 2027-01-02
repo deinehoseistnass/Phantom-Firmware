@@ -22,6 +22,8 @@ Works on a computer with Chrome, Edge or a current Firefox. Nothing to install.
 2. Open the [Web Flasher](https://deinehoseistnass.github.io/Phantom-Firmware/), click **Connect device** and choose **USB JTAG/serial debug unit**.
 3. Click **Install**.
 
+Cannot connect? See [Force flash mode](#force-flash-mode).
+
 ### With the Windows app
 1. Download `Phantom-Flasher-Setup.exe` from [Releases](https://github.com/deinehoseistnass/Phantom-Firmware/releases/latest) and run it (Windows 10 or 11, 64-bit). Windows shows a warning because the installer is not signed: click **More info → Run anyway**.
 2. Turn on your device, connect it via USB-C and click **Install**.
@@ -40,6 +42,20 @@ esptool --chip esp32s3 write-flash 0x0 Phantom-OS-0.9.5.bin
 On esptool 4 and older the command is `write_flash`. This replaces the current firmware, including a Multiboot setup, and resets the settings of Phantom OS.
 
 SHA-256: `40e5735cf769d0fbcb5a71848ea5651d9661d6c7b3a9d22a1641b53833f12dfc`
+
+## Force flash mode
+Use this if the flasher cannot connect, or if you forgot your lock code. It works with every version, even if the device does not start anymore or Soft Flash Lock (coming in 0.9.8) is on.
+
+1. Connect your device via USB-C.
+2. **Hold down the knob** and keep holding it.
+3. Briefly press the **RST** button on the back of the device.
+4. Release the knob. The screen stays black, this is normal: the device is now in flash mode.
+5. Open the [Web Flasher](https://deinehoseistnass.github.io/Phantom-Firmware/) or the Windows app and connect. The device may show up as a new port.
+6. **Forgot your lock code?** Turn on **Erase everything**. This removes the code, but also your settings, the saved Wi-Fi and other systems. Files on the microSD card are kept. If you only want to repair or update Phantom OS, leave it off.
+7. Click **Install** and wait until it is finished.
+8. If the screen stays black afterwards, press **RST** once without holding the knob.
+
+If the device is not found, try another USB-C cable (some only charge) and repeat steps 2 to 4.
 
 ## Features
 - **Wi-Fi:** network scan and channel usage
